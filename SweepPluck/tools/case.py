@@ -54,12 +54,10 @@ inner = box(-CLEAR,-CLEAR,W+CLEAR,H+CLEAR)
 outer = box(-CLEAR-WALL+3.2,-CLEAR-WALL+3.2,W+CLEAR+WALL-3.2,H+CLEAR+WALL-3.2).buffer(3.2, quad_segs=24)
 shell = union([extrude(outer,FLOOR), extrude(outer.difference(inner),HEIGHT-FLOOR,FLOOR),
                *[cylinder(x,y,3.2,FLOOR-.1,SEAT-FLOOR+.1) for x,y in holes]])
-# Generous open notches below the board; actual connectors are above the PCB.
-# USB at outer left, TRRS at the front edge, mirrored for the right hand.
-usb = extrude(box(-8,-3,1,26),20,3.5)
+# The top-mounted USB connector clears the side wall. Keep the front TRRS notch.
 jackx = pos('J1')[0]
 trrs = extrude(box(jackx-8,-8,jackx+8,1),20,3.5)
-shell = subtract(shell,[usb,trrs,*[cylinder(x,y,PILOT/2,2.5,10) for x,y in holes]])
+shell = subtract(shell,[trrs,*[cylinder(x,y,PILOT/2,2.5,10) for x,y in holes]])
 shells = {'left_tray':shell, 'right_tray':mirrored(shell)}
 
 # Optional switch plate follows the repository's existing plate outline exactly.
@@ -156,7 +154,7 @@ ax=fig.add_subplot(111,projection='3d'); setup(ax,'SweepPluck v3.1 | mirrored pr
 for i,(n,m) in enumerate(shells.items()):
     m=m.copy(); m.apply_translation([i*112,0,0]); drawmesh(ax,m,'#355772')
     ax.text(i*112+W/2, H+4, 0, 'LEFT' if i==0 else 'RIGHT',ha='center',color='#23374a')
-fig.text(.12,.09,'100.65 x 85.40 x 9.20 mm each | 0.30 mm PCB clearance per side\n2.0 mm floor | 6.0 mm solder clearance | M3 pilot bosses | USB / TRRS low notches',fontsize=12,color='#23374a')
+fig.text(.12,.09,'100.65 x 85.40 x 9.20 mm each | 0.30 mm PCB clearance per side\n2.0 mm floor | 6.0 mm solder clearance | M3 pilot bosses | TRRS front notch | Full-height USB side wall',fontsize=12,color='#23374a')
 rasterize(ax); fig.savefig(OUT/'preview_trays.png',dpi=180); plt.close(fig)
 fig=plt.figure(figsize=(14,9),facecolor='#f4f6f8'); ax=fig.add_subplot(111,projection='3d'); setup(ax,'Assembly study | PCB and keycaps shown for reference')
 for i,(name,m) in enumerate(shells.items()):

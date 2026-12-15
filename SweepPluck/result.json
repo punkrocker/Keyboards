@@ -1,0 +1,155 @@
+{
+    "error_string": "Success.",
+    "export_time": 436,
+    "layer_height": 0.20000000298023224,
+    "plate_index": 0,
+    "prepare_time": 209,
+    "return_code": 0,
+    "sliced_plates": [
+        {
+            "feature_type_times": {
+                "Bottom surface": 606.10302734375,
+                "Bridge": 895.1239624023438,
+                "Custom": 35.62788391113281,
+                "Gap infill": 154.62107849121094,
+                "Inner wall": 576.6826782226563,
+                "Internal solid infill": 1395.20751953125,
+                "Outer wall": 814.7627563476563,
+                "Overhang wall": 0.40405309200286865,
+                "Sparse infill": 415.5336608886719,
+                "Top surface": 386.4053039550781,
+                "Travel": 798.2803955078125,
+                "Undefined": 782.56982421875
+            },
+            "filament_change_times": 0,
+            "filaments": [
+                {
+                    "filament_id": "GFA00",
+                    "id": 1,
+                    "main_used_g": 68.43263244628906,
+                    "total_used_g": 68.43263244628906
+                }
+            ],
+            "generate_support_material_time": 36,
+            "id": 1,
+            "infill_time": 184,
+            "layer_filament_change": 0,
+            "main_predication": 6042.73681640625,
+            "make_perimeters_time": 214,
+            "obj_cached_cnt": 0,
+            "objects": [
+                {
+                    "bbox": {
+                        "depth": 91.89999389648438,
+                        "height": 27.600000381469727,
+                        "width": 110.64999389648438,
+                        "x": 90.09998321533203,
+                        "y": 128.99998474121094,
+                        "z": 0.0
+                    },
+                    "id": 9,
+                    "name": "RIGHT_BASE",
+                    "triangle_count": 5464
+                },
+                {
+                    "bbox": {
+                        "depth": 91.89999389648438,
+                        "height": 27.600000381469727,
+                        "width": 110.64999389648438,
+                        "x": 90.09998321533203,
+                        "y": 35.10002136230469,
+                        "z": 0.0
+                    },
+                    "id": 5,
+                    "name": "LEFT_BASE",
+                    "triangle_count": 5464
+                },
+                {
+                    "bbox": {
+                        "depth": 41.0,
+                        "height": 19.600000381469727,
+                        "width": 32.849998474121094,
+                        "x": 55.2500114440918,
+                        "y": 179.8999786376953,
+                        "z": 0.0
+                    },
+                    "id": 13,
+                    "name": "LEFT_COVER",
+                    "triangle_count": 820
+                },
+                {
+                    "bbox": {
+                        "depth": 40.999996185302734,
+                        "height": 19.600000381469727,
+                        "width": 32.849998474121094,
+                        "x": 55.2500114440918,
+                        "y": 136.9000244140625,
+                        "z": 0.0
+                    },
+                    "id": 17,
+                    "name": "RIGHT_COVER",
+                    "triangle_count": 820
+                },
+                {
+                    "bbox": {
+                        "depth": 30.987396240234375,
+                        "height": 4.0,
+                        "width": 28.99924087524414,
+                        "x": 68.38768005371094,
+                        "y": 106.25115203857422,
+                        "z": 2.220446049250313e-16
+                    },
+                    "id": 21,
+                    "name": "FOOT_1",
+                    "triangle_count": 976
+                },
+                {
+                    "bbox": {
+                        "depth": 33.06131362915039,
+                        "height": 4.0,
+                        "width": 12.011117935180664,
+                        "x": 77.79782104492188,
+                        "y": 78.22407531738281,
+                        "z": 0.0
+                    },
+                    "id": 25,
+                    "name": "FOOT_2",
+                    "triangle_count": 976
+                },
+                {
+                    "bbox": {
+                        "depth": 30.987396240234375,
+                        "height": 4.0,
+                        "width": 28.999242782592773,
+                        "x": 52.97644805908203,
+                        "y": 105.97028350830078,
+                        "z": 2.220446049250313e-16
+                    },
+                    "id": 29,
+                    "name": "FOOT_3",
+                    "triangle_count": 976
+                },
+                {
+                    "bbox": {
+                        "depth": 33.061317443847656,
+                        "height": 4.0,
+                        "width": 12.011120796203613,
+                        "x": 66.19094848632813,
+                        "y": 74.35231018066406,
+                        "z": 0.0
+                    },
+                    "id": 33,
+                    "name": "FOOT_4",
+                    "triangle_count": 976
+                }
+            ],
+            "sliced_time": 1157,
+            "sliced_time_with_cache": 627,
+            "total_predication": 6062.62353515625,
+            "triangle_count": 16472,
+            "warning_message": ""
+        }
+    ],
+    "sparse_infill_density": 15.0,
+    "wall_loops": 2
+}

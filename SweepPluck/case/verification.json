@@ -37,8 +37,8 @@
       ],
       "watertight": true,
       "connected_components": 1,
-      "volume_mm3": 23084.714786067572,
-      "triangles": 2694
+      "volume_mm3": 23482.556175679736,
+      "triangles": 2678
     },
     "right_tray": {
       "size_mm": [
@@ -48,8 +48,8 @@
       ],
       "watertight": true,
       "connected_components": 1,
-      "volume_mm3": 23084.71478606758,
-      "triangles": 2694
+      "volume_mm3": 23482.55617567975,
+      "triangles": 2678
     },
     "left_plate_optional": {
       "size_mm": [

@@ -1,0 +1,60 @@
+{
+  "pcb_sha256": "064bd59655fa9ea2636d58650f9668a42c496a999c3ad3dac530197f93b391e0",
+  "closed_core_size_mm": [
+    228.09999399185182,
+    100.1999969959259,
+    34.8
+  ],
+  "overall_width_including_clips_mm": 104.9999969959259,
+  "maximum_assembly_height_mm": 25,
+  "tray_origin_xy_mm": [
+    [
+      7.4,
+      7.4
+    ],
+    [
+      120.04999699592591,
+      7.4
+    ]
+  ],
+  "foam_space_mm": 3.0,
+  "closed_shell_overlap_mm3": 0.0015473114311532806,
+  "tray_support_top_z_mm": 21.2,
+  "pcb_side_support_clearance_mm": 1.4999999999999998,
+  "minimum_roof_clearance_mm": 2.0,
+  "physical_fit_tested": false,
+  "models": {
+    "left_tray": {
+      "size_mm": [
+        100.64999389648438,
+        85.39999389648438,
+        9.199999809265137
+      ],
+      "watertight": true
+    },
+    "right_tray": {
+      "size_mm": [
+        100.64999389648438,
+        85.39999389648438,
+        9.199999809265137
+      ],
+      "watertight": true
+    },
+    "case_base": {
+      "size_mm": [
+        228.09999084472656,
+        100.19999694824219,
+        23.700000762939453
+      ],
+      "watertight": true
+    },
+    "case_lid": {
+      "size_mm": [
+        228.09999084472656,
+        104.99999856948853,
+        17.100000381469727
+      ],
+      "watertight": true
+    }
+  }
+}

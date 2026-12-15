@@ -1,0 +1,20 @@
+{
+  "source_pcb_sha256": "064bd59655fa9ea2636d58650f9668a42c496a999c3ad3dac530197f93b391e0",
+  "plate_thickness_mm": 1.5,
+  "bounds_mm": [
+    95.25,
+    80.0
+  ],
+  "switch_holes": 17,
+  "switch_hole_mm": [
+    14,
+    14
+  ],
+  "mount_holes": 2,
+  "mount_diameter_mm": 3.2,
+  "closed_contours": 20,
+  "switch_centers_match_pcb": true,
+  "mount_centers_match_pcb": true,
+  "physical_fit_tested": false,
+  "kicad_drc_run": false
+}

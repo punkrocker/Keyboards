@@ -1,0 +1,53 @@
+{
+  "units": "mm",
+  "thickness_mm": 1.5,
+  "switch_cutout_mm": [
+    14,
+    14
+  ],
+  "mount_holes_mm": 3.2,
+  "print_orientation": "Flat, Z=0 on build plate",
+  "physical_fit_tested": false,
+  "sliced": false,
+  "models": {
+    "left": {
+      "file": "SweepPluck-MX-plate-left.stl",
+      "bounds_mm": [
+        95.25,
+        80.0,
+        1.5
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "parts": 1,
+      "volume_mm3": 4468.570291338996,
+      "sha256": "586855c0f27c9456861898c2d89474d7a5fbfe984d8046294d5f083949f6ac95"
+    },
+    "right": {
+      "file": "SweepPluck-MX-plate-right.stl",
+      "bounds_mm": [
+        95.25,
+        80.0,
+        1.5
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "parts": 1,
+      "volume_mm3": 4468.570463715255,
+      "sha256": "8342a4c76e5cc74814d4b1c055fca49aad3f2dbb3b823433287625d7438d3815"
+    },
+    "pair": {
+      "file": "SweepPluck-MX-plate-pair.stl",
+      "bounds_mm": [
+        200.5,
+        80.0,
+        1.5
+      ],
+      "watertight": true,
+      "consistent_winding": true,
+      "parts": 2,
+      "volume_mm3": 8937.141134045667,
+      "sha256": "d81161af8eae4eb1b14643db9a0aa077e21e15142a0e01c46a8319d15cf53360"
+    }
+  }
+}

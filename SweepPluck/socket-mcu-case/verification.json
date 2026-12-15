@@ -1,0 +1,72 @@
+{
+  "source_pcb_sha256": "064bd59655fa9ea2636d58650f9668a42c496a999c3ad3dac530197f93b391e0",
+  "source_tray_sha256": "fe13415aa2f85e6b8cb396889c8c320fd26c1c2d162292e9b30f7f3dc394667e",
+  "units": "mm",
+  "assumptions": {
+    "pcb_top_z": 9.6,
+    "max_pin_height_above_pcb": 16.0,
+    "pin_to_roof_gap": 2.0,
+    "roof_underside_z": 27.6,
+    "keycap_reference_width": 17,
+    "lid_screws": "2 x M3x8 per half, 2.6 mm plastic pilots",
+    "rear_open_for_socket_and_key_clearance": true
+  },
+  "checks": {
+    "all_48_pad_centers_plus_0_6_radius_covered": true,
+    "reference_17mm_keycap_intersection_mm3": 0.0,
+    "lid_base_intersection_mm3": 0.0,
+    "physical_fit_tested": false,
+    "usb_notch_restored_on_both_halves": true
+  },
+  "parts": {
+    "left_base": {
+      "size_mm": [
+        100.64999389648438,
+        91.89999389648438,
+        27.600000381469727
+      ],
+      "watertight": true,
+      "components": 1,
+      "sha256": "c7cf8c689475b41ba9ceec68a621039b98006f70badcdcc0d7fe6c96a89df8a7"
+    },
+    "right_base": {
+      "size_mm": [
+        100.64999389648438,
+        91.89999389648438,
+        27.600000381469727
+      ],
+      "watertight": true,
+      "components": 1,
+      "sha256": "13ca256efddb203e66f0d3e14798a2f15c868cc5871c201264db4b01585d1871"
+    },
+    "left_mcu_cover": {
+      "size_mm": [
+        41.0,
+        32.849998474121094,
+        19.600000381469727
+      ],
+      "watertight": true,
+      "components": 1,
+      "sha256": "32ef5287b61868c74918948e16e77ae9cf32c41057524e9db0d5c1b2814b2d33"
+    },
+    "right_mcu_cover": {
+      "size_mm": [
+        41.0,
+        32.849998474121094,
+        19.600000381469727
+      ],
+      "watertight": true,
+      "components": 1,
+      "sha256": "1dc10f8e5dd4b82c1ece63cdbb440efb99f73a9fb23111cdddd6c13f04b95620"
+    }
+  },
+  "slicer": {
+    "success": true,
+    "printer": "Bambu Lab P2S",
+    "version": "02.09.01.70",
+    "time_seconds": 5443,
+    "filament_g": 65.07,
+    "support_used": false,
+    "objects": 4
+  }
+}
