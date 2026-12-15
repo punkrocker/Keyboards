@@ -345,7 +345,7 @@ def build():
     print("Generated one reversible 17-key PCB, 95.25 x 80 mm")
 
 
-def schematic(board):
+def schematic(board, assembly_note=None, dedicated_side=None):
     root = uid()
     symbols, instances, annotations = [], [], []
     components = [f for f in board.GetFootprints() if not f.GetAttributes() & p.FP_BOARD_ONLY]
@@ -405,12 +405,19 @@ def schematic(board):
         (270, 100, "U1: One controller, two alternative socket sets.\nLEFT: use L rows from F side.\nRIGHT: use R rows from B side.\nModule components FACE DOWN towards keyboard PCB.\nFit ONE controller per PCB. No MCU jumpers."),
         (25.4, 243.84, "Left: keys and accessories on F side; controller in L rows.\nRight: flip PCB, keys and accessories on B side; controller in R rows.\nTRRS: R1=SERIAL (RX), R2=VCC, T/S=GND.\nSW_POWER1 has F/B pads; fit one switch on the key side."),
     ]
+    if assembly_note:
+        notes[-1] = (25.4, 243.84, assembly_note)
+    if dedicated_side:
+        notes[0] = (25.4, 12.7, f"17 direct GPIO keys - {dedicated_side} PCB")
+        notes[1] = (270, 100, "U1: Fit a Pro Micro or compatible controller on F.Cu.\n"
+                   "Controller components FACE DOWN towards the keyboard PCB.")
     for x, y, note in notes:
         annotations.append(f'(text {q(note)} (at {x} {y} 0) '
                            '(effects (font (size 1.2 1.2)) (justify left)) '
                            f'(uuid {uid()}))')
+    title = "SweepPluck " + (dedicated_side or "reversible") + " 17-key half"
     content = (f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {root}) '
-               '(paper "A3") (title_block (title "SweepPluck reversible 17-key half") '
+               f'(paper "A3") (title_block (title {q(title)}) '
                f'(rev "{REVISION}")) (lib_symbols ' + "\n".join(symbols) + ")\n" +
                "\n".join(annotations + instances) +
                ' (sheet_instances (path "/" (page "1"))))\n')
@@ -444,7 +451,8 @@ def plate(board):
     p.SaveBoard(str(D / (NAME + "-plate.kicad_pcb")), out)
 
 
-def finish(board):
+def finish(board, assembly_note=None, keys_on_opposite_side=False,
+           include_plate=True, dedicated_side=None):
     limits(board)
     board.GetDesignSettings().SetAuxOrigin(xy(L, BOTTOM))
     # Specctra routing imports may replace pad layer sets with copper-only
@@ -458,12 +466,13 @@ def finish(board):
     for item in board.GetDrawings():
         if hasattr(item, "GetText") and item.GetText().startswith("SweepPluck v3"):
             item.SetText(re.sub(r"SweepPluck v3(?:\.\d+)?", f"SweepPluck v{REVISION}", item.GetText()))
-    board.GetTitleBlock().SetTitle("SweepPluck reversible 17-key half")
+    board.GetTitleBlock().SetTitle("SweepPluck " + (dedicated_side or "reversible") + " 17-key half")
     board.GetTitleBlock().SetRevision(REVISION)
-    save_project()
-    schematic(board)
-    plate(board)
+    schematic(board, assembly_note, dedicated_side)
+    if include_plate:
+        plate(board)
     p.SaveBoard(str(BOARD), board)
+    save_project()
     library = D / (NAME + ".pretty")
     library.mkdir(exist_ok=True)
     plugin = p.PCB_IO_MGR.FindPlugin(p.PCB_IO_MGR.KICAD_SEXP)
@@ -483,7 +492,11 @@ def finish(board):
                     thru = z.GetAttribute() == p.PAD_ATTRIB_PTH
                     side = "F.Cu" if z.GetLayerSet().Contains(p.F_Cu) else "B.Cu"
                     assembly = "BOTH" if thru else ("LEFT" if side == "F.Cu" else "RIGHT")
-                    if f.GetReference() == "U1":
+                    if keys_on_opposite_side and re.fullmatch(r"SW\d+", f.GetReference()):
+                        assembly = "LEFT" if side == "B.Cu" else "RIGHT"
+                    if dedicated_side:
+                        assembly = dedicated_side.upper()
+                    elif f.GetReference() == "U1":
                         front_y = MCU_F_Y + (-7.6114 if int(z.GetNumber()) <= 12 else 7.6086)
                         assembly = "LEFT" if abs(mm(z.GetPosition())[1] - front_y) < .001 else "RIGHT"
                     writer.writerow([f.GetReference(), z.GetNumber(), z.GetNetname(),
@@ -501,9 +514,13 @@ def run_cli(*args):
 
 
 def fingerprints():
-    result = {label: hashlib.sha256(path.read_bytes()).hexdigest() for label, path in (
-        ("board", BOARD), ("schematic", D / (NAME + ".kicad_sch")),
-        ("plate", D / (NAME + "-plate.kicad_pcb")))}
+    sources = {"board": BOARD}
+    for label, suffix in (("schematic", ".kicad_sch"), ("plate", "-plate.kicad_pcb")):
+        source = D / (NAME + suffix)
+        if source.is_file():
+            sources[label] = source
+    result = {label: hashlib.sha256(path.read_bytes()).hexdigest()
+              for label, path in sources.items()}
     project = json.loads((D / (NAME + ".kicad_pro")).read_text())
     settings = project.get("board", {}).get("design_settings", {})
     rules = {key: settings.get(key, {}) for key in ("rules", "rule_severities", "drc_exclusions")}
@@ -523,8 +540,10 @@ def checks():
             D / (NAME + ".kicad_sch"))
     run_cli("pcb", "drc", "--schematic-parity", "--format", "json", "-o",
             V / ("drc-" + NAME + ".json"), BOARD)
-    run_cli("pcb", "drc", "--format", "json", "-o", V / ("drc-" + NAME + "-plate.json"),
-            D / (NAME + "-plate.kicad_pcb"))
+    plate_path = D / (NAME + "-plate.kicad_pcb")
+    if plate_path.is_file():
+        run_cli("pcb", "drc", "--format", "json", "-o", V / ("drc-" + NAME + "-plate.json"),
+                plate_path)
     record_checked_inputs()
 
 
