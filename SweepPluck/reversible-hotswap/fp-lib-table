@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "SweepPluck-MX-Reversible") (type "KiCad") (uri "${KIPRJMOD}/SweepPluck-MX-Reversible.pretty") (options "") (descr "Local reversible footprints")))

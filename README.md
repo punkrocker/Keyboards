@@ -8,6 +8,7 @@
 - [主控焊接位置标记图](SweepPluck/mcu-guide/README.md)
 - [电池与电源开关焊接图](SweepPluck/power-guide/README.md)
 - [PCB 下单文件](SweepPluck/SweepPluck-JLCPCB.zip)
+- [凯华 MX 热插拔可翻面版](SweepPluck/reversible-hotswap/README.md)
 - [旅行便携盒](SweepPluck/travel-case/)
 - [许可证](LICENSE)
 

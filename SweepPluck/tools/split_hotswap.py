@@ -32,18 +32,19 @@ def load_source():
         return p.LoadBoard(str(snapshot))
 
 
-def copy_footprint(board, old, reference, library, mapping):
+def copy_footprint(board, old, reference, library, mapping, *, keep_silkscreen=False):
     new = p.Cast_to_FOOTPRINT(old.Duplicate(False))
     new.SetParent(board)
     new.SetReference(reference)
     new.SetFPID(p.LIB_ID(rev.NAME, library))
     new.Reference().SetVisible(False)
     new.Value().SetVisible(False)
-    for graphic in new.GraphicalItems():
-        if graphic.GetLayer() == p.F_SilkS:
-            graphic.SetLayer(p.F_Fab)
-        elif graphic.GetLayer() == p.B_SilkS:
-            graphic.SetLayer(p.B_Fab)
+    if not keep_silkscreen:
+        for graphic in new.GraphicalItems():
+            if graphic.GetLayer() == p.F_SilkS:
+                graphic.SetLayer(p.F_Fab)
+            elif graphic.GetLayer() == p.B_SilkS:
+                graphic.SetLayer(p.B_Fab)
     board.Add(new)
     rev.assign(board, new, mapping)
     return new

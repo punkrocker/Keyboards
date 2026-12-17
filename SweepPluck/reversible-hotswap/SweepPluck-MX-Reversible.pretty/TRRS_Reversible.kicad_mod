@@ -1,0 +1,274 @@
+(footprint "TRRS_Reversible"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "J1"
+		(at -0.85 4.95 270)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c05cb177-8973-4675-b224-ad72a39ecb47")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "AudioJack4dpb"
+		(at 0 14 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1dec5503-6370-4d37-a819-464e23182771")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fa068f23-7a89-4d1d-9b1e-13c1bad1773b")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2c25c1fa-ae9f-4bd6-953d-88714430e1d1")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Field4" "Ring1"
+		(at 0 6.25 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3caeed2f-e17b-4dd3-bc37-96c4ae3e7aa6")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Field5" "Sleeve"
+		(at 0.25 11.4 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8ec1b85e-ca6d-45cf-b1d5-8b1cf421fb08")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Field6" "Ring2"
+		(at 0 3.25 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "470a0147-6e86-4870-8409-ccb576c4a065")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Field7" "Tip"
+		(at 0 10 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f4a61c9f-5a75-4207-bb25-37b366ec1f35")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.1)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -3.05 0)
+		(end -3.05 12.1)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c8e87372-759c-449e-87bb-20f06c884bca")
+	)
+	(fp_line
+		(start -2.8 0)
+		(end -2.8 -2)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "09009a8d-782b-4b44-ad12-f823df535a18")
+	)
+	(fp_line
+		(start 2.8 -2)
+		(end -2.8 -2)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "845d8d72-2835-456b-8e8e-1643c3892f0f")
+	)
+	(fp_line
+		(start 2.8 0)
+		(end 2.8 -2)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "e238f91e-3366-412e-b792-792457b2944e")
+	)
+	(fp_line
+		(start 3.05 0)
+		(end -3.05 0)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ae617fd0-428a-43c8-b5bd-0544d68b54c7")
+	)
+	(fp_line
+		(start 3.05 0)
+		(end 3.05 12.1)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "2018eb4c-38cf-4bcb-b187-3c21c6acbabf")
+	)
+	(fp_line
+		(start 3.05 12.1)
+		(end -3.05 12.1)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f67cdbba-f2fa-4983-a08f-568721c7edac")
+	)
+	(fp_text user "TRRS"
+		(at 0.011 4.712 270)
+		(layer "B.Fab")
+		(uuid "6aac341d-fed5-4773-a3b2-1ab45a06f125")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(pad "" np_thru_hole circle
+		(at 0 1.6)
+		(size 0.8 0.8)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(uuid "2b905736-8c04-4c6e-9c46-7d42970ddcff")
+	)
+	(pad "" np_thru_hole circle
+		(at 0 8.6)
+		(size 0.8 0.8)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(uuid "4df95434-1432-4708-a221-a82e37ed9b79")
+	)
+	(pad "R1" thru_hole oval
+		(at -2.33 6.22 180)
+		(size 1.6 2)
+		(drill oval 0.9 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "955d7eb9-dd4b-4bd4-bd71-37ccdef01e6e")
+	)
+	(pad "R1" thru_hole oval
+		(at 2.3 6.2)
+		(size 1.6 2)
+		(drill oval 0.9 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "5fc13965-ef8d-4561-96ee-c44885d71bf1")
+	)
+	(pad "R2" thru_hole oval
+		(at -2.33 3.22 180)
+		(size 1.6 2)
+		(drill oval 0.9 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "bef43932-0032-4931-b5cd-ca0b6802e6dc")
+	)
+	(pad "R2" thru_hole oval
+		(at 2.3 3.2)
+		(size 1.6 2)
+		(drill oval 0.9 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "635c855e-61c6-422f-8265-0a1dfc8b9e2e")
+	)
+	(pad "S" thru_hole oval
+		(at -2.3 11.3)
+		(size 1.6 2)
+		(drill oval 0.9 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "10fb9473-f192-4e3c-80b9-1984a7463c10")
+	)
+	(pad "S" thru_hole oval
+		(at 2.27 11.32 180)
+		(size 1.6 2)
+		(drill oval 0.9 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "e2afca47-b164-42c1-9658-2910c1e0cda4")
+	)
+	(pad "T" thru_hole oval
+		(at -2.33 10.22 180)
+		(size 1.6 2)
+		(drill oval 0.9 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "c72c43a2-671e-439e-bf04-88ce7409a53e")
+	)
+	(pad "T" thru_hole oval
+		(at 2.3 10.2)
+		(size 1.6 2)
+		(drill oval 0.9 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "2e827b28-d80c-4fad-98cd-cfc9bc928be5")
+	)
+	(embedded_fonts no)
+	(model "/Users/danny/syncproj/kicad-libs/footprints/Keebio-Parts.pretty/3dmodels/PJ-320A.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 0 180)
+		)
+	)
+)
